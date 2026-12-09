@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Understory",
+      "hasCanvas": false,
+      "bodyTextLen": 2338,
+      "bodyTextHash": "097cf50c5de466d1352c310530a8b0a4f3ca3a01afc97f6de486881e5fc47526",
+      "bodyTextPrefix": "Understory Course Standards Inbox2 Record Desk Student Steward P",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Understory",
+      "hasCanvas": false,
+      "bodyTextLen": 2332,
+      "bodyTextHash": "c7d28081d388cb893fb7cb2d4dd1d0fc745b4d7526fb1b0d3f627fd352ca0c35",
+      "bodyTextPrefix": "Understory Student Steward PERMACULTURE DESIGN COURSE · 72 HOURS",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
