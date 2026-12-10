@@ -109,12 +109,12 @@ function Home() {
           </p>
         </div>
         <div>
-          <h2 className="font-display text-2xl">A steward on the other side</h2>
+          <h2 className="font-display text-2xl">Ask TerraBot</h2>
           <p className="mt-2 text-sm leading-relaxed text-muted">
-            Messages stay on this device. Write as the student, then switch to Steward and answer as Rowan Hale. The desk shows a sample cohort so the studio is not an empty room. Those names are examples, not live enrolments.
+            The old inbox is now an offline Q&A. TerraBot answers from the course notes on this device — ethics, the twelve principles, water, soils, and the design record — with no network call.
           </p>
           <Link to="/messages" className="mt-4 inline-flex min-h-11 items-center text-sm text-brass">
-            Open the inbox
+            Ask a question
           </Link>
         </div>
       </section>

@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell, PageHead, Track } from "@/components/shell";
 import { allLessons, formatClock, lessonDuration, modules } from "@/lib/curriculum";
-import { cohort, lectureDone, requirements, unreadCount, useStudy } from "@/lib/study";
+import { cohort, lectureDone, requirements, useStudy } from "@/lib/study";
+import { knowledge } from "@/lib/terrabot";
 
 export const Route = createFileRoute("/studio")({ component: StudioPage });
 
@@ -11,7 +12,6 @@ function StudioPage() {
   const watched = useStudy((s) => s.watched);
   const data = useStudy((s) => s);
   const { done } = requirements(data);
-  const unread = unreadCount(data);
   const library = allLessons();
   const yours = {
     lectures: library.filter(({ lesson }) => lectureDone(watched, lesson.id, lessonDuration(lesson))).length,
@@ -37,8 +37,8 @@ function StudioPage() {
       ) : null}
       <section className="grid gap-4 md:grid-cols-3">
         <Link to="/messages" className="rounded-lg border border-line p-4">
-          <p className="text-sm text-muted">Unread for you</p>
-          <p className="mt-2 font-display text-4xl tabular-nums">{unread}</p>
+          <p className="text-sm text-muted">TerraBot, offline</p>
+          <p className="mt-2 font-display text-4xl tabular-nums">{knowledge.length}</p>
         </Link>
         <div className="rounded-lg border border-line p-4">
           <p className="text-sm text-muted">Your requirements</p>

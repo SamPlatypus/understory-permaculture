@@ -1,13 +1,13 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { BookOpen, Compass, Inbox, ScrollText } from "lucide-react";
+import { BookOpen, Compass, ScrollText, Sprout } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
-import { unreadCount, useHydrateStudy, useStudy } from "@/lib/study";
+import { useHydrateStudy, useStudy } from "@/lib/study";
 
 const links = [
   { to: "/", label: "Course", icon: BookOpen, match: (p: string) => p === "/" || p.startsWith("/module") || p.startsWith("/watch") || p.startsWith("/quiz") },
   { to: "/standards", label: "Standards", icon: Compass, match: (p: string) => p.startsWith("/standards") },
-  { to: "/messages", label: "Inbox", icon: Inbox, match: (p: string) => p.startsWith("/messages") },
+  { to: "/messages", label: "Ask", icon: Sprout, match: (p: string) => p.startsWith("/messages") },
   { to: "/certificate", label: "Record", icon: ScrollText, match: (p: string) => p.startsWith("/certificate") },
 ] as const;
 
@@ -16,7 +16,6 @@ export function Shell({ children }: { children: ReactNode }) {
   const path = useRouterState({ select: (s) => s.location.pathname });
   const role = useStudy((s) => s.role);
   const setRole = useStudy((s) => s.setRole);
-  const unread = useStudy((s) => unreadCount(s));
 
   return (
     <div className="min-h-dvh bg-bg text-fg">
@@ -36,9 +35,6 @@ export function Shell({ children }: { children: ReactNode }) {
                 )}
               >
                 {link.label}
-                {link.to === "/messages" && unread > 0 ? (
-                  <span className="ml-2 rounded-full bg-brass px-1.5 text-xs text-brass-ink tabular-nums">{unread}</span>
-                ) : null}
               </Link>
             ))}
             <Link
@@ -76,9 +72,6 @@ export function Shell({ children }: { children: ReactNode }) {
                 <Link to={link.to} className={cn("flex min-h-14 flex-col items-center justify-center gap-1 text-xs", on ? "text-brass" : "text-muted")}>
                   <span className="relative">
                     <Icon size={18} aria-hidden />
-                    {link.to === "/messages" && unread > 0 ? (
-                      <span className="absolute -right-2 -top-1 size-2 rounded-full bg-brass" />
-                    ) : null}
                   </span>
                   {link.label}
                 </Link>
