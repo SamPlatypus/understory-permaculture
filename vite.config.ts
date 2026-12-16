@@ -142,10 +142,52 @@ function authPopupPlugin(): Plugin {
   };
 }
 
+/**
+ * GitHub Pages build (`npm run build:pages` → scripts/build-github-pages.mjs).
+ *
+ * Read from the environment rather than a Vite `mode`: prerendering reloads
+ * this config through `vite preview`, which would drop a CLI `--mode`. In that
+ * build the site is static: served under the Pages sub-path, every page
+ * prerendered, an SPA shell as `404.html`, and no Nitro server. The platform
+ * PWA plugin is left out there because the manifest and install page it
+ * points at are rendered by a server; the Pages build ships its own manifest
+ * and service worker instead. Unset (dev, preview, `npm run build`), nothing
+ * below changes.
+ */
+const githubPages = process.env.VITE_GITHUB_PAGES === "true";
+
+function githubPagesBase(): string {
+  const trimmed = (process.env.PAGES_BASE_PATH ?? "").trim().replace(/^\/+|\/+$/g, "");
+  return trimmed ? `/${trimmed}/` : "/";
+}
+
+function startPlugin() {
+  if (!githubPages) return tanstackStart();
+  return tanstackStart({
+    prerender: {
+      enabled: true,
+      crawlLinks: true,
+      failOnError: true,
+      // Crawled links such as `/messages?topic=m01` share `/messages`' file;
+      // prerendering them would overwrite it. The router reads the query on
+      // the client.
+      filter: (page) => !(page.fromCrawl && page.path.includes("?")),
+    },
+    spa: {
+      enabled: true,
+      // Pages are de-duplicated by path, so the shell needs its own: with the
+      // default `/` it replaces the home page when the base path is `/`.
+      maskPath: "/?spa-shell",
+      prerender: { outputPath: "/404", crawlLinks: false },
+    },
+  });
+}
+
 // `0.0.0.0:8080` is the live-preview contract — don't change host/port.
 // The dev server starts once `src/router.tsx` and `src/routes/` exist — see
 // AGENTS.md § "First scaffold".
 export default defineConfig(({ command, isPreview }) => ({
+  ...(githubPages ? { base: githubPagesBase() } : {}),
   server: {
     host: "0.0.0.0",
     port: 8080,
@@ -164,10 +206,10 @@ export default defineConfig(({ command, isPreview }) => ({
     // Dev-only /__app-env, read by scripts/check-auth-invariant.mjs.
     appEnvPlugin(),
     // PWA head + ?install=1 tutorial page; runs before Start/Nitro.
-    grokPwaPlugin(),
+    ...(githubPages ? [] : [grokPwaPlugin()]),
     tailwindcss(),
-    tanstackStart(),
-    ...(command === "build" || isPreview
+    startPlugin(),
+    ...((command === "build" || isPreview) && !githubPages
       ? [
           nitro({
             preset: "vercel",

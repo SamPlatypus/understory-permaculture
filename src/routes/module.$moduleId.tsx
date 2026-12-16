@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell, Track } from "@/components/shell";
+import { asset } from "@/lib/asset";
 import { ethicCopy, formatClock, getModule, journalMin, lessonDuration } from "@/lib/curriculum";
 import { lectureDone, lectureRatio, useStudy } from "@/lib/study";
 
@@ -31,7 +32,7 @@ function ModulePage() {
       <h1 className="mt-2 max-w-3xl font-display text-4xl text-fg md:text-5xl">{module.principle}</h1>
       <p className="mt-2 font-display text-xl text-muted">“{module.proverb}”</p>
       <img
-        src={`/media/${module.id}.jpg`}
+        src={asset(`media/${module.id}.jpg`)}
         alt=""
         className="mt-6 aspect-[3/2] w-full rounded-lg object-cover md:aspect-[2/1]"
       />

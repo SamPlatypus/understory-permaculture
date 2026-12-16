@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LecturePlayer } from "@/components/player";
 import { Shell } from "@/components/shell";
+import { asset } from "@/lib/asset";
 import { ethicCopy, getLesson, nextLesson } from "@/lib/curriculum";
 
 export const Route = createFileRoute("/watch/$moduleId/$lessonId")({ component: WatchPage });
@@ -40,7 +41,7 @@ function WatchPage() {
       <div className="mt-6">
         <LecturePlayer
           lesson={lesson}
-          image={`/media/${module.id}.jpg`}
+          image={asset(`media/${module.id}.jpg`)}
           imageAlt={`Still for ${module.principle}`}
         />
       </div>

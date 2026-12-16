@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Apple, Combine, Eye, Flower2, Hourglass, Recycle, RefreshCcw, Scale, Shapes, Spline, Sun, Trees } from "lucide-react";
 import { Shell, Track } from "@/components/shell";
+import { asset } from "@/lib/asset";
 import { COURSE_HOURS, ethicCopy, lessonDuration, modules } from "@/lib/curriculum";
 import { lectureDone, moduleLessonProgress, requirements, useStudy } from "@/lib/study";
 
@@ -45,7 +46,7 @@ function Home() {
           </div>
         </div>
         <figure className="md:col-span-5">
-          <img src="/media/hero.jpg" alt="Dawn over a food-forest edge with a swale holding water" className="aspect-video w-full rounded-lg object-cover" />
+          <img src={asset("media/hero.jpg")} alt="Dawn over a food-forest edge with a swale holding water" className="aspect-video w-full rounded-lg object-cover" />
           <figcaption className="mt-2 text-sm text-faint">A swale at first light. Pattern first, species later.</figcaption>
         </figure>
       </section>
