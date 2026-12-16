@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell, PageHead } from "@/components/shell";
 import { modules, PASS_RATIO } from "@/lib/curriculum";
 import { readyForCertificate, requirements, useStudy } from "@/lib/study";
@@ -39,7 +39,7 @@ function CertificatePage() {
             <ul className="mt-4 space-y-2">
               {missing.map((item) => (
                 <li key={item.id}>
-                  <a href={item.href} className="text-sm text-brass">{item.label}</a>
+                  <Link to={item.href} className="text-sm text-brass">{item.label}</Link>
                 </li>
               ))}
               {items.filter((item) => !item.ok).length > missing.length ? (
