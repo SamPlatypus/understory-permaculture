@@ -485,6 +485,16 @@ export const knowledge: Entry[] = [
     tags: ["zone 5", "wild", "remnant", "habitat"],
     related: ["zones", "earth", "edge"],
   },
+  {
+    id: "essence",
+    category: "Principles",
+    principle: false,
+    question: "What does Holmgren’s Essence of Permaculture say about energy descent?",
+    answer:
+      "Essence of Permaculture is David Holmgren’s short summary of Permaculture: Principles & Pathways Beyond Sustainability. The 1970s definition was a perennial agriculture; the current one is consciously designed landscapes that mimic nature’s patterns while yielding food, fibre, and energy for local needs. More precisely, permaculture is systems thinking and design principles used as an organising framework. The Permaculture Flower spirals from ethics and principles through seven domains: land and nature stewardship, built environment, tools and technology, culture and education, health and spiritual well-being, finances and economics, and land tenure and community. The network spreads mostly through the PDC, against reductionism, consumerism, and elites who lose from local self-reliance, so it focuses on opportunities rather than obstacles. Its core assumption, drawn from Howard Odum, is energy descent: as fossil fuels decline, consumption falls and nature’s design rules return. The three ethics come from cultures of place. Each of the twelve principles is an action statement with an icon and a cautionary proverb — thinking tools, never a substitute for practical skill.",
+    tags: ["essence", "holmgren", "energy descent", "flower", "domains", "odum", "network", "summary"],
+    related: ["twelve", "ethics-three", "what-is"],
+  },
 ];
 
 const STOP = new Set(
