@@ -173,7 +173,7 @@ export const knowledge: Entry[] = [
     answer:
       "The proverb is “don’t put all your eggs in one basket.” Useful diversity is species, genetic, structural, temporal, and cultural — each for a reason. A rare plant with no role is a collection, not a design. One water source, one cultivar, or one person who understands the maintenance is a monoculture of risk. Functional diversity also means a second way to meet an important need. Do not post a plant across a bioregion because a photograph looked wholesome.",
     tags: ["diversity", "polyculture", "resilience", "principle 10"],
-    related: ["climates", "ipm", "guild"],
+    related: ["climate", "ipm", "guild"],
   },
   {
     id: "edge",
