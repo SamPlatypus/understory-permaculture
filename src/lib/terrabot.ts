@@ -22,7 +22,7 @@ export const knowledge: Entry[] = [
     question: "What is permaculture?",
     answer:
       "Permaculture is a design system for meeting human needs inside the limits of living systems. Bill Mollison and David Holmgren developed it in Tasmania in the 1970s, first as permanent agriculture, then as permanent culture. It is not a plant list or a garden style. A food forest, a rental kitchen, a water budget, or a neighbourhood orchard can all be permaculture if the relationships were designed. The 72-hour Permaculture Design Certificate follows the territory of Mollison’s Designers’ Manual.",
-    tags: ["definition", "mollison", "holmgren", "history", "pdc", "design"],
+    tags: ["definition", "permaculture", "mollison", "holmgren", "history", "pdc", "design"],
     related: ["prime", "ethics-three", "certificate"],
   },
   {
@@ -486,14 +486,54 @@ export const knowledge: Entry[] = [
     related: ["zones", "earth", "edge"],
   },
   {
-    id: "essence",
+    id: "holmgren-definition",
+    category: "Ethics",
+    principle: false,
+    question: "How does Holmgren define permaculture?",
+    answer:
+      "In Essence of Permaculture, Holmgren recalls that he and Bill Mollison coined the word in the mid-1970s for an integrated, evolving system of perennial or self-perpetuating plants and animals useful to people. Holmgren’s later definition is wider: consciously designed landscapes that mimic the patterns and relationships of nature while yielding food, fibre, and energy for local needs. People, their buildings, and how they organise themselves are central, so permanent agriculture became permanent culture. He then narrows it on purpose: permaculture is not the landscape, nor organic gardening, energy-efficient building, or eco-village development as such. It is the use of systems thinking and design principles as the organising framework to design, establish, manage, and improve all of those efforts — by individuals, households, and communities.",
+    tags: ["essence", "definition", "mollison", "framework", "systems thinking", "permanent culture"],
+    related: ["what-is", "flower", "principles-source"],
+  },
+  {
+    id: "flower",
+    category: "Method",
+    principle: false,
+    question: "What is the Permaculture Flower?",
+    answer:
+      "The Permaculture Flower is Holmgren’s map of where the design system applies. Ethics and design principles sit at the centre. Around them are seven domains that must change to carry people through energy descent: land and nature stewardship; built environment; tools and technology; culture and education; health and spiritual well-being; finances and economics; and land tenure and community. Each petal holds example fields — forest gardening and keyline water harvesting, passive solar and owner-building, bicycles and reuse, reading landscapes, preventative health, community supported agriculture and local exchange systems, co-operatives and conflict resolution. Permaculture began in land stewardship and now applies the same principles to the rest. The spiral path suggests starting personal and local, then moving to the collective and global.",
+    tags: ["flower", "domains", "seven domains", "petal", "spiral", "essence"],
+    related: ["holmgren-definition", "invisible", "energy-descent"],
+  },
+  {
+    id: "energy-descent",
+    category: "Ethics",
+    principle: false,
+    question: "What is energy descent?",
+    answer:
+      "Energy descent is Holmgren’s name for the future the design system assumes: steadily falling energy and resource use, and in time fewer people, as fossil fuels deplete. He prefers it to “decline” or “collapse” — picture the gentle descent after a balloon flight, back to an Earth changed by humanity’s energy ascent. The assumptions underneath: people obey the same energy laws as the rest of nature; fossil fuels drove the explosion in population and technology; the environmental crisis is real and will transform industrial society; and as cheap energy goes, design patterns seen in nature and pre-industrial societies return in local forms. The intellectual debt is to ecologist Howard Odum. Facing it, we choose between fearful grabbing, careless denial, and creative adaptation.",
+    tags: ["energy descent", "fossil fuel", "peak oil", "odum", "assumptions", "essence"],
+    related: ["energy", "change", "flower"],
+  },
+  {
+    id: "network",
+    category: "Settlement",
+    principle: false,
+    question: "How has permaculture spread, and what holds it back?",
+    answer:
+      "Permaculture is also a grassroots network on every continent, largely unrecognised by academia, government, and business. Most of its people took a Permaculture Design Course; the curriculum was codified in 1984, and the course works as social glue as much as training, though teachers have localised it widely. Holmgren names three impediments: a reductionist scientific culture wary of holistic inquiry, a consumer culture steered by dysfunctional measures of progress, and elites who lose power when communities become self-reliant. Cheap goods and global markets hide depletion from the comfortable. So the strategy is opportunities rather than obstacles: the skills, self-reliance, and community values that survive affluence. Permaculture has done less through green shopping than by shrinking the production–consumption loop back to the household and local community.",
+    tags: ["network", "movement", "spread", "impediments", "obstacles", "consumerism", "essence"],
+    related: ["certificate", "invisible", "urban"],
+  },
+  {
+    id: "principles-source",
     category: "Principles",
     principle: false,
-    question: "What does Holmgren’s Essence of Permaculture say about energy descent?",
+    question: "Where do permaculture principles come from?",
     answer:
-      "Essence of Permaculture is David Holmgren’s short summary of Permaculture: Principles & Pathways Beyond Sustainability. The 1970s definition was a perennial agriculture; the current one is consciously designed landscapes that mimic nature’s patterns while yielding food, fibre, and energy for local needs. More precisely, permaculture is systems thinking and design principles used as an organising framework. The Permaculture Flower spirals from ethics and principles through seven domains: land and nature stewardship, built environment, tools and technology, culture and education, health and spiritual well-being, finances and economics, and land tenure and community. The network spreads mostly through the PDC, against reductionism, consumerism, and elites who lose from local self-reliance, so it focuses on opportunities rather than obstacles. Its core assumption, drawn from Howard Odum, is energy descent: as fossil fuels decline, consumption falls and nature’s design rules return. The three ethics come from cultures of place. Each of the twelve principles is an action statement with an icon and a cautionary proverb — thinking tools, never a substitute for practical skill.",
-    tags: ["essence", "holmgren", "energy descent", "flower", "domains", "odum", "network", "summary"],
-    related: ["twelve", "ethics-three", "what-is"],
+      "Holmgren argues that general principles can be drawn from studying nature and pre-industrial sustainable societies, then used anywhere to speed up sustainable land use. The design principles rest on systems ecology — especially Howard Odum’s ecological energetics — with help from landscape geography, ethnobiology, and wider systems and design thinking such as the Whole Earth Catalog, Edward de Bono, and cybernetics. The ethics were named later, distilled from the community ethics of older religious cultures, co-operatives, and cultures of place that lived in balance for a long time. Each of his twelve principles is a positive action statement, an icon, and a traditional proverb carrying the cautionary side. They are thinking tools, each a door into systems thinking, and never a substitute for practical experience and technical knowledge.",
+    tags: ["origin", "systems ecology", "odum", "icon", "proverb", "cultures of place", "essence"],
+    related: ["twelve", "ethics-three", "holmgren-definition"],
   },
 ];
 
